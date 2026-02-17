@@ -1,0 +1,16 @@
+Warning: Skipping extension in /home/chuck/.gemini/extensions/logs: Configuration file not found at /home/chuck/.gemini/extensions/logs/gemini-extension.json
+YOLO mode is enabled. All tool calls will be automatically approved.
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Warning: Skipping extension in /home/chuck/.gemini/extensions/logs: Configuration file not found at /home/chuck/.gemini/extensions/logs/gemini-extension.json
+YOLO mode is enabled. All tool calls will be automatically approved.
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Loading extension: cloud-run
+Loading extension: gcloud
+Loading extension: google-workspace
+Loading extension: nanobanana
+Server 'google-workspace' supports tool updates. Listening for changes...
+Server 'gcloud' supports tool updates. Listening for changes...
+Server 'cloud-run' supports tool updates. Listening for changes...
+Server 'cloud-run' supports prompt updates. Listening for changes...
+Hook registry initialized with 0 hook entries
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.

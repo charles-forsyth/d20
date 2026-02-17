@@ -3,7 +3,7 @@ from unittest.mock import patch
 import pytest
 from typer.testing import CliRunner
 
-# Attempt to import the application modules
+# Try to import the application modules
 try:
     from d20.cli import app
     from d20.roller import parse_dice, roll_dice
@@ -24,7 +24,7 @@ def test_parse_dice_valid():
 @pytest.mark.skipif(parse_dice is None, reason="d20 module not implemented")
 def test_parse_dice_invalid():
     """Test invalid dice notation raises ValueError."""
-    # Invalid formats, zero values, and negative numbers as per design doc specs
+    # Invalid formats, zero values, and negative numbers as per design doc
     invalid_inputs = [
         "invalid", "3d", "d6", "3d6d6", "abc",  # Malformed
         "0d6", "3d0", "0d0",                    # Zero values
