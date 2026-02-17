@@ -24,7 +24,12 @@ def test_parse_dice_valid():
 @pytest.mark.skipif(parse_dice is None, reason="d20 module not implemented")
 def test_parse_dice_invalid():
     """Test invalid dice notation raises ValueError."""
-    invalid_inputs = ["invalid", "3d", "d6", "3d6d6", "abc"]
+    # Invalid formats, zero values, and negative numbers as per design doc specs
+    invalid_inputs = [
+        "invalid", "3d", "d6", "3d6d6", "abc",  # Malformed
+        "0d6", "3d0", "0d0",                    # Zero values
+        "-1d6", "3d-6", "-1d-6"                 # Negative values
+    ]
     for inp in invalid_inputs:
         with pytest.raises(ValueError):
             parse_dice(inp)
@@ -61,5 +66,5 @@ def test_cli_roll(mock_randint):
 def test_cli_invalid_input():
     """Test CLI behavior with invalid input."""
     result = runner.invoke(app, ["invalid"])
-    # Expect non-zero exit code or error message
-    assert result.exit_code != 0 or "Error" in result.stdout
+    # Expect exit code 1 as per design doc error handling strategy
+    assert result.exit_code == 1 or "Error" in result.stdout
