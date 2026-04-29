@@ -2,6 +2,18 @@ import random
 import re
 
 
+def roll_advantage(num_sides: int, disadvantage: bool = False) -> tuple[int, list[int]]:
+    rolls = [random.randint(1, num_sides), random.randint(1, num_sides)]
+    kept = min(rolls) if disadvantage else max(rolls)
+    return kept, rolls
+
+
+def roll_stat() -> tuple[int, list[int]]:
+    rolls = [random.randint(1, 6) for _ in range(4)]
+    kept = sorted(rolls)[1:]  # drop lowest
+    return sum(kept), rolls
+
+
 def parse_dice(notation: str) -> tuple[int, int]:
     """
     Parse standard dice notation (e.g., '3d6') into number of dice and sides.
